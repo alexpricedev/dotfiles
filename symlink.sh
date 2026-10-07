@@ -78,6 +78,9 @@ DOTFILES=(
     "$HOME/.tmux.conf:.tmux.conf"
     "$HOME/.config/kitty/kitty.conf:kitty.conf"
     "$HOME/.config/kitty/current-theme.conf:current-theme.conf"
+    "$HOME/.claude/settings.json:claude/settings.json"
+    "$HOME/.claude/CLAUDE.md:claude/CLAUDE.md"
+    "$HOME/.claude/RTK.md:claude/RTK.md"
 )
 
 log_info "Starting symlink process..."

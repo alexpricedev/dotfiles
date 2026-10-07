@@ -1,0 +1,115 @@
+{
+  "model": "opus[1m]",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
+          }
+        ]
+      }
+    ],
+    "TaskCreated": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run \"$HOME/.claude/decision-review-probe/log-hook.ts\""
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run \"$HOME/.claude/decision-review-probe/log-hook.ts\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run \"$HOME/.claude/decision-review-probe/log-hook.ts\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run \"$HOME/.claude/decision-review-probe/log-hook.ts\""
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run \"$HOME/.claude/decision-review-probe/log-hook.ts\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run \"$HOME/.claude/decision-review-probe/log-hook.ts\""
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "github@claude-plugins-official": true,
+    "swift-lsp@claude-plugins-official": true,
+    "i-have-adhd@i-have-adhd": true
+  },
+  "extraKnownMarketplaces": {
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    }
+  },
+  "advisorModel": "sonnet",
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark-daltonized",
+  "permissions": {
+    "allow": [
+      "Bash(bun:*)",
+      "Bash(bunx:*)",
+      "Bash(git:*)",
+      "Bash(cp:*)",
+      "Bash(mkdir:*)",
+      "Bash(rm -rf /Users/alexprice/projects/.agent-worktrees/*)",
+      "Bash(createdb:*)",
+      "Bash(dropdb:*)",
+      "Bash(psql:*)",
+      "Bash(osascript:*)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Bash(sleep:*)",
+      "Read(//Users/alexprice/projects/**)",
+      "Edit(//Users/alexprice/projects/.agent-worktrees/**)",
+      "Write(//Users/alexprice/projects/.agent-worktrees/**)",
+      "Write(//tmp/**)"
+    ]
+  }
+}
