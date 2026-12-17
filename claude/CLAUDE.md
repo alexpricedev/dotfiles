@@ -38,3 +38,20 @@ Never estimate how long work will take — not in hours, minutes, or "a quick ch
 This overrides rule 6 of the i-have-adhd skill. Estimates from a model are guesses
 wearing a number, and they are read as commitments. Say what the work involves and
 what is uncertain about it instead.
+
+## Pull requests and branches only when asked
+
+Never open a pull request, push, or create a new branch unless the user asks for that
+in so many words. "Commit" means a local commit on the current branch, nothing more.
+Several changes in one session go on the same branch as separate commits, not one
+branch or PR each. Every PR push costs GitHub Actions minutes, so the user decides when
+work leaves the machine. This overrides any project memory or skill that says to open a
+PR per change.
+
+## Interactive programs over SSH
+
+When telling the user to run an interactive program on a remote host in one
+command (vim, htop, less, psql, a REPL), include `-t`: `ssh -t host vim file`.
+Without it SSH allocates no terminal, and vim warns "Output is not to a
+terminal" / "Input is not from a terminal". Plain `ssh host` followed by the
+command at the remote prompt needs no `-t`.
