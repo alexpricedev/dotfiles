@@ -11,3 +11,4 @@ export PATH=$PATH:$HOME/.maestro/bin
 if command -v entire &> /dev/null; then
     source <(entire completion bash)
 fi
+export PATH="/opt/homebrew/opt/ruby/bin:$(gem environment | awk -F": " "/EXECUTABLE DIRECTORY/{print \$2}"):$PATH"

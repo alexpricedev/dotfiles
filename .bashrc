@@ -10,6 +10,9 @@ PROMPT_COMMAND='PS1_CMD1=$(git branch --show-current 2>/dev/null)'; PS1='\[\e[92
 export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
+# Rust toolchain (rustup installed with --no-modify-path)
+export PATH="$HOME/.cargo/bin:$PATH"
+
 # ----------------- Completion features -----------------
 
 # Enable (installed via: https://repology.org/project/bash-completion/versions)
@@ -56,6 +59,22 @@ alias l="ls -lF"
 alias la="ls -laF"
 alias ll="la"
 
+# Claude Code on OpenCode Go models, kept apart from the normal ~/.claude login.
+# The key lives in the macOS Keychain, never in this repo. Add it once with:
+#   security add-generic-password -s opencode-go -a "$USER" -w
+claude-oc() {
+    local key
+    key=$(security find-generic-password -s opencode-go -w 2>/dev/null) || {
+        echo "No OpenCode Go key in Keychain. Add it with:" >&2
+        echo "  security add-generic-password -s opencode-go -a \"\$USER\" -w" >&2
+        return 1
+    }
+    CLAUDE_CONFIG_DIR="$HOME/.claude-opencode" \
+    ANTHROPIC_BASE_URL="https://opencode.ai/inference/go/anthropic" \
+    ANTHROPIC_AUTH_TOKEN="$key" \
+        claude "$@"
+}
+
 # ----------------- Runtimes -----------------
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
@@ -84,3 +103,5 @@ esac
 # Maestro (Mobile E2E tests)
 export PATH="$PATH:$HOME/.maestro/bin"
 eval "$(/opt/homebrew/bin/brew shellenv)"
+if [ -f $(brew --prefix)/etc/bash_completion ]; then source $(brew --prefix)/etc/bash_completion; fi
+eval "$(direnv hook bash)"
