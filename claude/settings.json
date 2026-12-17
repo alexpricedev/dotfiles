@@ -1,4 +1,29 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bun:*)",
+      "Bash(bunx:*)",
+      "Bash(git:*)",
+      "Bash(cp:*)",
+      "Bash(mkdir:*)",
+      "Bash(rm -rf /Users/alexprice/projects/.agent-worktrees/*)",
+      "Bash(createdb:*)",
+      "Bash(dropdb:*)",
+      "Bash(psql:*)",
+      "Bash(osascript:*)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Bash(sleep:*)",
+      "Read(//Users/alexprice/projects/**)",
+      "Edit(//Users/alexprice/projects/.agent-worktrees/**)",
+      "Edit(//Users/alexprice/projects/.agent-worktrees/**)",
+      "Edit(//tmp/**)"
+    ]
+  },
   "model": "opus[1m]",
   "hooks": {
     "PreToolUse": [
@@ -77,13 +102,21 @@
   "enabledPlugins": {
     "github@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": true,
-    "i-have-adhd@i-have-adhd": true
+    "floorplan@floorplan": true,
+    "miro@claude-plugins-official": true,
+    "warp@claude-code-warp": true
   },
   "extraKnownMarketplaces": {
-    "i-have-adhd": {
+    "floorplan": {
       "source": {
         "source": "github",
-        "repo": "ayghri/i-have-adhd"
+        "repo": "haydenschmitty/floorplan"
+      }
+    },
+    "claude-code-warp": {
+      "source": {
+        "source": "github",
+        "repo": "warpdotdev/claude-code-warp"
       }
     }
   },
@@ -91,25 +124,5 @@
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark-daltonized",
-  "permissions": {
-    "allow": [
-      "Bash(bun:*)",
-      "Bash(bunx:*)",
-      "Bash(git:*)",
-      "Bash(cp:*)",
-      "Bash(mkdir:*)",
-      "Bash(rm -rf /Users/alexprice/projects/.agent-worktrees/*)",
-      "Bash(createdb:*)",
-      "Bash(dropdb:*)",
-      "Bash(psql:*)",
-      "Bash(osascript:*)",
-      "Bash(lsof:*)",
-      "Bash(kill:*)",
-      "Bash(sleep:*)",
-      "Read(//Users/alexprice/projects/**)",
-      "Edit(//Users/alexprice/projects/.agent-worktrees/**)",
-      "Write(//Users/alexprice/projects/.agent-worktrees/**)",
-      "Write(//tmp/**)"
-    ]
-  }
+  "agentPushNotifEnabled": true
 }
